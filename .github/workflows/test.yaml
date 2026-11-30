@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "test.yaml"
+# Estimated savings: ~2 min/run
+#
 name: All checks via Nix
 on:
   workflow_dispatch:
@@ -5,6 +10,10 @@ on:
   push:
     branches: [main, "gitea-mq/**"]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 run-name: Test and build flake
 jobs:
   nix-checks:
