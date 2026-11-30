@@ -9,6 +9,7 @@ run-name: Test and build flake
 jobs:
   nix-checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: cachix/install-nix-action@v31
